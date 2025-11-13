@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard TEKY</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+</head>
+<body class="bg-light">
+
+<!-- Navbar với logo TEKY -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #66BFA6;">
+    <div class="container-fluid">
+        <!-- Logo TEKY -->
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('dashboard') }}">
+            <img src="https://steamsolutions.com.vn/wp-content/uploads/2022/11/LOGO-TEKY-01-Larry-Pham.png"
+                 alt="TEKY Logo"
+                 style="height: 40px; width: auto; border-radius: 6px; background: white; padding: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+        </a>
+        <!-- Phần bên phải -->
+        <div class="d-flex align-items-center">
+            <span class="text-white me-3 fw-semibold">Xin chào, {{ username }}</span>
+            <a class="btn btn-outline-light" href="{{ url_for('logout') }}">Đăng xuất</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Nội dung chính -->
+<div class="container mt-3 mb-5">
+    <h3 class="mb-4 text-center text-uppercase fw-bold" style="color: #333;">Danh sách học sinh đăng ký trải nghiệm</h3>
+    
+    <!-- Form thêm học sinh -->
+    <form class="row g-2 mb-4 justify-content-center" method="POST" action="{{ url_for('add_student') }}">
+        <div class="col-md-2"><input class="form-control" name="name" placeholder="Tên học sinh" required></div>
+        <div class="col-md-2"><input class="form-control" name="year" placeholder="Năm sinh" type="number" required></div>
+        <div class="col-md-2"><input class="form-control" name="school" placeholder="Trường" required></div>
+        <div class="col-md-2"><input class="form-control" name="subject" placeholder="Môn học" required></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">Thêm học sinh</button></div>
+    </form>
+
+    <!-- Bảng hiển thị học sinh -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped shadow-sm">
+            <thead style="background-color: #66BFA6; color: white;">
+                <tr>
+                    <th>Tên</th>
+                    <th>Năm sinh</th>
+                    <th>Trường</th>
+                    <th>Môn học</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.year }}</td>
+                    <td>{{ student.school }}</td>
+                    <td>{{ student.subject }}</td>
+                    <td>
+                        <select class="form-select status-select" data-id="{{ student.id }}">
+                            <option value="Đã tham gia" {% if student.status=='Đã tham gia' %}selected{% endif %}>Đã tham gia</option>
+                            <option value="Chờ tham gia" {% if student.status=='Chờ tham gia' %}selected{% endif %}>Chờ tham gia</option>
+                            <option value="Chưa tham gia" {% if student.status=='Chưa tham gia' %}selected{% endif %}>Chưa tham gia</option>
+                            <option value="Lùi lịch" {% if student.status=='Lùi lịch' %}selected{% endif %}>Lùi lịch</option>
+                            <option value="Hủy" {% if student.status=='Hủy' %}selected{% endif %}>Hủy</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
